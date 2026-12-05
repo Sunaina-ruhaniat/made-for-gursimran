@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Made for Gursimran · 08.12.2026</title>
+  <meta name="description" content="Some connections are never planned, yet they become the most beautiful ones.">
+  <meta name="theme-color" content="#0A1030">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Made for Gursimran">
+  <meta property="og:description" content="Some connections are never planned, yet they become the most beautiful ones.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230A1030'/><text x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23E9CF9B'>G</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div class="hud-l" id="hud" aria-hidden="true"><span class="hud-n" id="hudN">01</span><span class="hud-bar"><i id="hudFill"></i></span><span class="hud-t" id="hudT">A special day</span></div>
+    <button id="soundBtn" class="sound" type="button" aria-pressed="false" aria-label="Play soft music">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- Countdown -->
+  <section id="countdown" class="scene sc-count" aria-label="Countdown" hidden>
+    <button id="cdDate" class="mono cd-date" type="button" aria-label="08.12.2026, midnight IST">08.12.2026 · 00:00 IST</button>
+    <div class="clock" role="timer" aria-label="Time left">
+      <div><span id="cdD">00</span><small>days</small></div><b>:</b>
+      <div><span id="cdH">00</span><small>hours</small></div><b>:</b>
+      <div><span id="cdM">00</span><small>min</small></div><b>:</b>
+      <div><span id="cdS">00</span><small>sec</small></div>
+    </div>
+    <p class="cd-line" id="cdLine"></p>
+  </section>
+
+  <!-- 01 · A Special Day -->
+  <section id="s1" class="scene sc-open" aria-label="A special day">
+    <div class="halo" aria-hidden="true"></div>
+    <p class="mono tag" id="s1Tag"></p>
+    <p class="mono date" id="s1Date" aria-label="08.12.2026"></p>
+    <h1 class="hero"><span class="hero-a" id="s1Greet"></span><span class="hero-b" id="s1Name"></span></h1>
+    <div class="s1-lines">
+      <p class="lead fade" id="s1L1"></p>
+      <p class="lead soft fade" id="s1L2"></p>
+    </div>
+    <div class="begin-wrap fade" id="beginWrap">
+      <button class="begin" id="beginBtn" type="button"><span class="begin-ring" aria-hidden="true"></span><span class="begin-txt" id="beginTxt">Begin</span><span class="begin-arrow" aria-hidden="true">→</span></button>
+      <label class="music-opt"><input type="checkbox" id="musicOpt" checked><span class="switch" aria-hidden="true"></span>Play soft music</label>
+    </div>
+  </section>
+
+  <!-- 02 · An Unexpected Connection -->
+  <section id="s2" class="scene sc-conn" aria-label="An unexpected connection">
+    <div class="beats" id="beats"></div>
+    <p class="lead fade s2-line" id="s2Line"></p>
+    <div class="channels fade" id="channels">
+      <div class="ch-track"><i id="chFill"></i><span class="ch-spark" id="chSpark"></span></div>
+      <ol class="ch-nodes" id="chNodes"></ol>
+    </div>
+    <p class="quote fade" id="s2Quote"></p>
+    <button class="next" id="s2Next" type="button">Continue</button>
+  </section>
+
+  <!-- 03 · Three Meetings -->
+  <section id="s3" class="scene sc-map" aria-label="Three meetings, countless memories">
+    <h2 class="h2" id="s3Title"></h2>
+    <div class="map" id="map"></div>
+    <ol class="meets" id="meets"></ol>
+    <div class="quote-slot"><p class="quote fade" id="s3Q1"></p><p class="quote fade" id="s3Q2"></p></div>
+    <button class="next" id="s3Next" type="button">Continue</button>
+  </section>
+
+  <!-- 04 · The Person Behind Mr. ChatGPT -->
+  <section id="s4" class="scene sc-person" aria-label="The person behind Mr. ChatGPT">
+    <div class="portrait fade" id="portrait" aria-hidden="true"><span class="p-ring"></span><span class="p-img" id="pImg"></span></div>
+    <p class="mono prompt" id="prompt"><span class="pr-k">›</span> <span id="promptTxt"></span><span class="caret"></span></p>
+    <div class="person-stage">
+      <ul class="traits" id="traits"></ul>
+      <div class="engineer" id="engineer">
+        <p class="quote" id="engQuote"></p>
+        <p class="lead proud fade" id="proud"></p>
+      </div>
+    </div>
+    <button class="next" id="s4Next" type="button">Continue</button>
+  </section>
+
+  <!-- 05 · A Birthday Wish -->
+  <section id="s5" class="scene sc-wish" aria-label="A birthday wish from me">
+    <div class="silk" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="h2 wish-title" id="wishTitle"></h2>
+    <div class="pages" id="pages" aria-live="polite"></div>
+    <p class="sig" id="sig"></p>
+    <div class="wish-foot">
+      <div class="pdots" id="pdots" aria-hidden="true"></div>
+      <p class="mono tap" id="tapHint">tap to continue</p>
+      <button class="next dark" id="s5Next" type="button">One last thing</button>
+    </div>
+  </section>
+
+  <!-- A quick confirmation -->
+  <section id="sAsk" class="scene sc-ask" aria-label="One quick confirmation">
+    <div class="ask-glow" aria-hidden="true"></div>
+    <p class="mono ask-tag" id="askTag"><span id="askTagTxt"></span> · <span id="askStep">1/4</span></p>
+    <div class="ask-stage">
+      <h2 class="h2 ask-q" id="askQ" aria-live="polite"></h2>
+      <p class="ask-react" id="askReact" aria-live="polite"></p>
+      <div class="ask-done" id="askDone">
+        <p class="mono ask-ok" id="doneStatus"></p>
+        <h2 class="h2" id="doneTitle"></h2>
+        <p class="lead" id="doneLine"></p>
+        <p class="ask-lucky" id="doneLucky"></p>
+        <p class="ask-from" id="doneFrom"></p>
+      </div>
+    </div>
+    <div class="ask-btns" id="askBtns">
+      <button class="ask-yes" id="askYes" type="button">Yes</button>
+      <button class="ask-no" id="askNo" type="button">No</button>
+    </div>
+    <p class="ask-nope" id="askNope" aria-live="polite"></p>
+    <button class="next" id="askNext" type="button"></button>
+    <button class="ask-skip mono" id="askSkip" type="button">skip →</button>
+  </section>
+
+  <!-- 06 · The Birthday Moment -->
+  <section id="s6" class="scene sc-final" aria-label="The birthday moment">
+    <p class="mono hint" id="s6Hint"></p>
+    <div class="cake" id="cake" aria-label="Birthday cake">
+      <div class="candles" id="candles"></div>
+      <svg class="cake-art" viewBox="0 0 260 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#E9DDC6"/></linearGradient>
+          <linearGradient id="ivory2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EA"/><stop offset="1" stop-color="#E3D4B8"/></linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C79A55"/><stop offset=".5" stop-color="#F3DCA8"/><stop offset="1" stop-color="#C79A55"/></linearGradient>
+          <radialGradient id="plateG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/></radialGradient>
+        </defs>
+        <ellipse cx="130" cy="186" rx="122" ry="12" fill="url(#plateG)"/>
+        <rect x="30" y="100" width="200" height="82" rx="14" fill="url(#ivory)"/>
+        <rect x="30" y="148" width="200" height="6" fill="url(#goldG)"/>
+        <g fill="#F3DCA8"><circle cx="44" cy="166" r="2.4"/><circle cx="62" cy="166" r="2.4"/><circle cx="80" cy="166" r="2.4"/><circle cx="98" cy="166" r="2.4"/><circle cx="116" cy="166" r="2.4"/><circle cx="134" cy="166" r="2.4"/><circle cx="152" cy="166" r="2.4"/><circle cx="170" cy="166" r="2.4"/><circle cx="188" cy="166" r="2.4"/><circle cx="206" cy="166" r="2.4"/></g>
+        <path d="M30 112 q0-12 14-12 h172 q14 0 14 12 v6 q-8 10-14 0 q-6 14-14 0 q-8 9-16 0 q-7 16-16 0 q-8 8-16 0 q-7 14-16 0 q-8 9-16 0 q-6 15-15 0 q-8 9-16 0 q-7 13-15 0 q-8 9-16 0 q-6 12-14 0 q-6 9-14 0 z" fill="url(#goldG)" opacity=".95"/>
+        <rect x="62" y="44" width="136" height="62" rx="12" fill="url(#ivory2)"/>
+        <path d="M62 54 q0-10 12-10 h112 q12 0 12 10 v4 q-6 9-12 0 q-6 13-13 0 q-7 8-14 0 q-6 12-13 0 q-7 8-14 0 q-6 12-13 0 q-7 8-14 0 q-6 11-12 0 q-6 8-11 0z" fill="url(#goldG)" opacity=".95"/>
+        <rect x="62" y="88" width="136" height="4" fill="url(#goldG)" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="final-copy" id="finalCopy">
+      <p class="lead toast-line" id="fToast"></p>
+      <h2 class="h2 final-title" id="fTitle"></h2>
+      <p class="cheer" id="fCheer"></p>
+      <p class="from" id="fFrom"></p>
+      <button class="replay" id="replay" type="button">Replay</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="dev" class="dev" hidden>
+    <span>preview</span>
+    <button type="button" data-go="0">1</button><button type="button" data-go="1">2</button><button type="button" data-go="2">3</button>
+    <button type="button" data-go="3">4</button><button type="button" data-go="4">5</button><button type="button" data-go="5">6</button><button type="button" data-go="6">7</button>
+    <button type="button" id="exitPreview">exit</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
