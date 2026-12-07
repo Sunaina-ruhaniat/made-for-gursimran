@@ -19,6 +19,8 @@
   <canvas id="ambient" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
 
+  <div class="frame" aria-hidden="true"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i></div>
+
   <header class="hud">
     <div class="hud-l" id="hud" aria-hidden="true"><span class="hud-n" id="hudN">01</span><span class="hud-bar"><i id="hudFill"></i></span><span class="hud-t" id="hudT">A special day</span></div>
     <button id="soundBtn" class="sound" type="button" aria-pressed="false" aria-label="Play soft music">
@@ -28,6 +30,7 @@
 
   <!-- Countdown -->
   <section id="countdown" class="scene sc-count" aria-label="Countdown" hidden>
+    <div class="wm" aria-hidden="true">08·12</div>
     <button id="cdDate" class="mono cd-date" type="button" aria-label="08.12.2026, midnight IST">08.12.2026 · 00:00 IST</button>
     <div class="clock" role="timer" aria-label="Time left">
       <div><span id="cdD">00</span><small>days</small></div><b>:</b>
@@ -41,6 +44,7 @@
   <!-- 01 · A Special Day -->
   <section id="s1" class="scene sc-open" aria-label="A special day">
     <div class="halo" aria-hidden="true"></div>
+    <div class="wm" aria-hidden="true">08·12</div>
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div class="balloons" id="balloons" aria-hidden="true"></div>
     <p class="mono tag" id="s1Tag"></p>
@@ -64,11 +68,15 @@
 
   <!-- 02 · An Unexpected Connection -->
   <section id="s2" class="scene sc-conn" aria-label="An unexpected connection">
+    <div class="wm" aria-hidden="true">2023</div>
+    <div class="decor" data-decor="s2" aria-hidden="true"></div>
     <div class="beats" id="beats"></div>
-    <p class="lead fade s2-line" id="s2Line"></p>
-    <div class="channels fade" id="channels">
-      <div class="ch-track"><i id="chFill"></i><span class="ch-spark" id="chSpark"></span></div>
-      <ol class="ch-nodes" id="chNodes"></ol>
+    <div class="card s2-card fade" id="s2Card">
+      <p class="lead fade s2-line" id="s2Line"></p>
+      <div class="channels fade" id="channels">
+        <div class="ch-track"><i id="chFill"></i><span class="ch-spark" id="chSpark"></span></div>
+        <ol class="ch-nodes" id="chNodes"></ol>
+      </div>
     </div>
     <p class="quote fade" id="s2Quote"></p>
     <button class="next" id="s2Next" type="button">Continue</button>
@@ -76,18 +84,24 @@
 
   <!-- 03 · Three Meetings -->
   <section id="s3" class="scene sc-map" aria-label="Three meetings, countless memories">
+    <div class="wm" aria-hidden="true">03</div>
+    <div class="decor" data-decor="s3" aria-hidden="true"></div>
     <h2 class="h2" id="s3Title"></h2>
-    <div class="map" id="map"></div>
-    <ol class="meets" id="meets"></ol>
+    <div class="s3-grid">
+      <div class="map map-card" id="map"></div>
+      <div class="card meets-card"><ol class="meets" id="meets"></ol></div>
+    </div>
     <div class="quote-slot"><p class="quote fade" id="s3Q1"></p><p class="quote fade" id="s3Q2"></p></div>
     <button class="next" id="s3Next" type="button">Continue</button>
   </section>
 
   <!-- 04 · The Person Behind Mr. ChatGPT -->
   <section id="s4" class="scene sc-person" aria-label="The person behind Mr. ChatGPT">
+    <div class="wm wm-sm" aria-hidden="true">Mr. ChatGPT</div>
+    <div class="decor" data-decor="s4" aria-hidden="true"></div>
     <div class="portrait fade" id="portrait" aria-hidden="true"><span class="p-ring"></span><span class="p-img" id="pImg"></span></div>
     <p class="mono prompt" id="prompt"><span class="pr-k">›</span> <span id="promptTxt"></span><span class="caret"></span></p>
-    <div class="person-stage">
+    <div class="person-stage card">
       <ul class="traits" id="traits"></ul>
       <div class="engineer" id="engineer">
         <p class="quote" id="engQuote"></p>
@@ -100,9 +114,13 @@
   <!-- 05 · A Birthday Wish -->
   <section id="s5" class="scene sc-wish" aria-label="A birthday wish from me">
     <div class="silk" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wm wm-script" aria-hidden="true">Cutiepie</div>
+    <div class="decor" data-decor="s5" aria-hidden="true"></div>
     <h2 class="h2 wish-title" id="wishTitle"></h2>
-    <div class="pages" id="pages" aria-live="polite"></div>
-    <p class="sig" id="sig"></p>
+    <div class="paper">
+      <div class="pages" id="pages" aria-live="polite"></div>
+      <p class="sig" id="sig"></p>
+    </div>
     <div class="wish-foot">
       <div class="pdots" id="pdots" aria-hidden="true"></div>
       <p class="mono tap" id="tapHint">tap to continue</p>
@@ -113,8 +131,10 @@
   <!-- A quick confirmation -->
   <section id="sAsk" class="scene sc-ask" aria-label="One quick confirmation">
     <div class="ask-glow" aria-hidden="true"></div>
+    <div class="wm" aria-hidden="true">?</div>
+    <div class="decor" data-decor="ask" aria-hidden="true"></div>
     <p class="mono ask-tag" id="askTag"><span id="askTagTxt"></span> · <span id="askStep">1/4</span></p>
-    <div class="ask-stage">
+    <div class="ask-stage card">
       <h2 class="h2 ask-q" id="askQ" aria-live="polite"></h2>
       <p class="ask-react" id="askReact" aria-live="polite"></p>
       <div class="ask-done" id="askDone">
@@ -136,6 +156,10 @@
 
   <!-- 06 · The Birthday Moment -->
   <section id="s6" class="scene sc-final" aria-label="The birthday moment">
+    <div class="wm" aria-hidden="true">26</div>
+    <div class="lights" id="lights6" aria-hidden="true"></div>
+    <div class="balloons" id="balloons6" aria-hidden="true"></div>
+    <div class="decor" data-decor="s6" aria-hidden="true"></div>
     <p class="mono hint" id="s6Hint"></p>
     <div class="cake" id="cake" aria-label="Birthday cake">
       <div class="candles" id="candles"></div>

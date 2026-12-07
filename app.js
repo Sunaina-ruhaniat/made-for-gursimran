@@ -22,10 +22,14 @@
     const out = [];
     const re = /\*(.+?)\*(\S*)|(\S+)/g;
     let m, i = 0;
+    const parts = [];
     while ((m = re.exec(s))) {
       const inner = m[3] != null ? esc(m[3]) : `<em>${esc(m[1])}</em>${esc(m[2])}`;
-      out.push(`<span class="w" style="--i:${i++};--d:${delay}ms">${inner}</span>`);
+      // A lone emoji sticks to the word before it, so it never wraps onto its own line.
+      if (m[3] != null && parts.length && /^[\p{Extended_Pictographic}\uFE0F\u200D]+$/u.test(m[3])) parts[parts.length - 1] += "&nbsp;" + inner;
+      else parts.push(inner);
     }
+    for (const inner of parts) out.push(`<span class="w" style="--i:${i++};--d:${delay}ms">${inner}</span>`);
     return out.join(" ");
   }
   const chars = (s) => [...s].map((c, i) => `<span class="w" style="--i:${i};--step:42ms">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
@@ -345,14 +349,14 @@
   }
   const s1 = {
     el: $("#s1"),
-    build() {
+    build(bEl = $("#balloons"), lEl = $("#lights")) {
       // Balloon clusters on both sides: [left %, bottom %, size px, colour pair, bob delay]
       const PAL = { gold: ["#FFF1CC", "#D9A85A"], lav: ["#E7DEFF", "#9D8CE6"], ivory: ["#FFFFFF", "#E6D9BF"], blue: ["#DCE8FF", "#6F8FE8"], rose: ["#FFE3D6", "#D69A86"] };
       const specs = [
         [-4, 30, 74, "gold", 0], [6, 14, 62, "lav", -1.2], [-2, 4, 56, "ivory", -2.1], [12, 34, 48, "blue", -.6], [9, 46, 40, "rose", -1.8],
         [96, 32, 72, "lav", -.4], [86, 16, 62, "gold", -1.5], [94, 5, 54, "blue", -2.4], [82, 38, 46, "ivory", -1], [90, 48, 40, "rose", -2]
       ];
-      $("#balloons").innerHTML = specs.map(([x, b, size, col, d], i) =>
+      bEl.innerHTML = specs.map(([x, b, size, col, d], i) =>
         `<span class="balloon" style="left:${x}%;bottom:${b}%;--s:${size}px;--d:${d}s;--i:${i}">${balloonSVG(...PAL[col])}</span>`).join("");
       // Two swags of fairy lights across the top.
       const n = 26, bulbs = [], cols = ["#F6E3B8", "#E9CF9B", "#C9BDF5", "#FFFFFF"];
@@ -366,7 +370,7 @@
           bulbs.push(`<i style="left:${x}%;top:${y}px;--c:${cols[(j + k) % cols.length]};--t:${(Math.random() * 2).toFixed(2)}s"></i>`);
         }
       }
-      $("#lights").innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="rgba(246,227,184,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${bulbs.join("")}`;
+      lEl.innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="rgba(246,227,184,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${bulbs.join("")}`;
     },
     reset() {
       $("#s1Tag").textContent = "";
@@ -436,7 +440,7 @@
       const B = C.connection;
       $("#beats").className = "beats";
       $("#beats").innerHTML = B.beats.map((b) => `<div class="beat">${esc(b)}</div>`).join("");
-      ["#s2Line", "#channels", "#s2Quote"].forEach((s) => $(s).classList.remove("show"));
+      ["#s2Card", "#s2Line", "#channels", "#s2Quote"].forEach((s) => $(s).classList.remove("show"));
       $("#chNodes").innerHTML = B.channels.map((c, i) => `
         <li class="ch-node ${i === B.channels.length - 1 ? "gold" : ""}"><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${CH_ICONS[i] || CH_ICONS[0]}</svg></span><span class="ch-lbl">${esc(c)}</span></li>`).join("");
       $("#chFill").style.width = "0";
@@ -453,6 +457,7 @@
       await T.wait(400);
       $("#beats").classList.add("compact");
       await T.wait(700);
+      $("#s2Card").classList.add("show");
       $("#s2Line").innerHTML = words(C.connection.line);
       $("#s2Line").classList.add("show");
       await T.wait(3000);
@@ -790,9 +795,14 @@
       $("#fTitle").textContent = "";
       $("#fCheer").textContent = "";
       $("#fFrom").textContent = "";
+      $("#balloons6").classList.remove("up");
+      $("#lights6").classList.remove("on");
     },
     async play(T) {
-      await T.wait(900);
+      $("#lights6").classList.add("on");
+      await T.wait(300);
+      $("#balloons6").classList.add("up");
+      await T.wait(600);
       $("#s6Hint").classList.add("show");
       await new Promise((res, rej) => {
         const onTap = (e) => {
@@ -815,7 +825,7 @@
       const F = C.finale, seq = [["#fToast", F.toast, 3400], ["#fTitle", F.title, 1500], ["#fCheer", F.cheer, 1200], ["#fFrom", F.from, 1400]];
       for (const [i, [sel, text, pause]] of seq.entries()) {
         // Emojis keep their own colours inside the gold-sheen title.
-        $(sel).innerHTML = esc(text).replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emo">$1</span>');
+        $(sel).innerHTML = esc(text).replace(/ (?=\p{Extended_Pictographic})/gu, "&nbsp;").replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emo">$1</span>');
         $(sel).classList.add("show");
         Sound.chime(i + 2);
         await T.wait(pause);
@@ -873,6 +883,40 @@
     else if (act.id === "s5") { e.preventDefault(); act.click(); }
   });
 
+  /* ───────── Side decorations: [x %, y %, html, rotate°, mobile?] ───────── */
+  function buildDecor() {
+    const bub = (c, right) => `<span class="bub-dc ${right ? "r" : ""}">${c}</span>`;
+    const dots = '<span class="typing-dc"><i></i><i></i><i></i></span>';
+    const mem = (icon, year) => `<span class="mem-dc"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${MEET_ICONS[icon]}</svg><b>${year}</b></span>`;
+    const chip = (t) => `<span class="chip-dc">${esc(t)}</span>`;
+    const spark = '<span class="spark-dc">✦</span>';
+    const heart = (h) => `<span class="heart-dc">${h}</span>`;
+    const q = '<span class="q-dc">?</span>';
+    const gift = (a, b) => `<span class="gift-dc" style="--g1:${a};--g2:${b}"><i></i></span>`;
+    const leaf = (flip) => `<span class="leaf-dc"><svg viewBox="0 0 150 150" style="transform:${flip}" fill="none" stroke="#C79A55" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+      <path d="M10 140 C40 110 70 80 140 12"/>
+      ${[[30, 118, -40], [48, 98, -40], [66, 80, -40], [86, 60, -40], [106, 42, -40], [40, 106, 50], [60, 86, 50], [80, 66, 50], [100, 48, 50], [120, 30, 50]]
+        .map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="4.5" transform="rotate(${r} ${x} ${y})" fill="rgba(233,207,155,.25)"/>`).join("")}
+      <circle cx="140" cy="12" r="3" fill="#E9CF9B"/></svg></span>`;
+    const D = {
+      s2: [[9, 24, bub("👋")], [15, 50, bub(dots), -4], [7, 76, bub("😂")], [91, 26, bub("💬", 1)], [85, 52, bub("✨", 1), 5], [92, 77, bub("🤝", 1)],
+        [5, 92, spark, 0, 1], [95, 10, spark, 0, 1]],
+      s3: [[6, 24, mem("ticket", "2024"), -8], [7, 74, mem("lake", "2025"), 6], [94, 26, mem("campus", "2026"), 7], [93, 76, mem("pen", "next"), -6],
+        [4, 50, spark, 0, 1], [96, 52, spark, 0, 1]],
+      s4: [[13, 26, chip("always there")], [8, 50, chip("listens")], [15, 74, chip("helps")], [87, 24, chip("cares")], [92, 50, chip("understands")], [86, 76, chip("my Mr. ChatGPT")],
+        [6, 14, spark, 0, 1], [94, 88, spark, 0, 1]],
+      s5: [[9, 13, leaf("none"), 0, 1], [91, 13, leaf("scaleX(-1)"), 0, 1], [9, 88, leaf("scaleY(-1)"), 0, 1], [91, 88, leaf("scale(-1,-1)"), 0, 1]],
+      ask: [[10, 24, heart("🤍")], [16, 62, q, -10], [7, 82, heart("💛")], [90, 22, q, 12], [85, 58, heart("🤍")], [92, 82, spark],
+        [8, 12, spark, 0, 1], [92, 90, heart("💛"), 0, 1]],
+      s6: [[18, 86, gift("#B9A6EC", "#6E58B8")], [26, 90, gift("#F6E3B8", "#C79A55"), 6], [80, 88, gift("#9FC1FF", "#4D6FD8"), -5], [74, 91, gift("#FFFFFF", "#E2D3B6")],
+        [6, 94, gift("#F6E3B8", "#C79A55"), 0, 1], [94, 94, gift("#B9A6EC", "#6E58B8"), 0, 1]]
+    };
+    $$("[data-decor]").forEach((box) => {
+      box.innerHTML = (D[box.dataset.decor] || []).map(([x, y, html, r = 0, m = 0], i) =>
+        `<span class="dc ${m ? "m" : ""}" style="--x:${x}%;--y:${y}%;--r:${r}deg;--i:${i};--d:${(-i * 0.9).toFixed(1)}s">${html}</span>`).join("");
+    });
+  }
+
   /* ───────── Countdown & preview ───────── */
   const params = new URLSearchParams(location.search);
   if (params.get("preview") === "1") store("mfg-preview", "1");
@@ -924,6 +968,8 @@
 
   function init() {
     s1.build();
+    s1.build($("#balloons6"), $("#lights6"));
+    buildDecor();
     s3.build();
     s4.build();
     if (preview) {
