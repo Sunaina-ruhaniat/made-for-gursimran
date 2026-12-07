@@ -23,10 +23,11 @@ window.SITE_CONFIG = {
     tag: "// made for gursimran",
     date: "08.12.2026",
     greeting: "Happy Birthday,",
-    name: "Gursimran Singh.",
+    name: "Gursimran ji",
+    sub: "my Cutiepie, my best friend 🤍",
     lines: [
       "A little something for someone who means a lot to me. ✨",
-      "Made especially for you, Gursimran ji, by your Sulochna Kaur. 🤍"
+      "Made especially for you, by your Sulochna Kaur. 🤍"
     ],
     begin: "Begin"
   },

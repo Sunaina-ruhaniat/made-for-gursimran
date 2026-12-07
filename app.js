@@ -330,38 +330,89 @@
   }
 
   /* ───────── 01 · A Special Day ───────── */
+  // Glossy balloon with a highlight and a soft string.
+  let balloonId = 0;
+  function balloonSVG(c1, c2) {
+    const id = "bl" + ++balloonId;
+    return `<svg viewBox="0 0 60 130" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="${id}" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+<path d="M30 76 C27 90 34 100 29 112 C26 120 31 126 30 130" stroke="rgba(246,227,184,.45)" stroke-width="1" fill="none"/>
+<path d="M30 3 C48 3 57 19 57 34 C57 53 43 68 30 72 C17 68 3 53 3 34 C3 19 12 3 30 3Z" fill="url(#${id})"/>
+<path d="M26.5 71.5 L33.5 71.5 L30 77Z" fill="${c2}"/>
+<ellipse cx="19" cy="22" rx="6" ry="11" fill="#fff" opacity=".38" transform="rotate(-24 19 22)"/>
+<ellipse cx="23" cy="40" rx="2" ry="3" fill="#fff" opacity=".25"/>
+</svg>`;
+  }
   const s1 = {
     el: $("#s1"),
+    build() {
+      // Balloon clusters on both sides: [left %, bottom %, size px, colour pair, bob delay]
+      const PAL = { gold: ["#FFF1CC", "#D9A85A"], lav: ["#E7DEFF", "#9D8CE6"], ivory: ["#FFFFFF", "#E6D9BF"], blue: ["#DCE8FF", "#6F8FE8"], rose: ["#FFE3D6", "#D69A86"] };
+      const specs = [
+        [-4, 30, 74, "gold", 0], [6, 14, 62, "lav", -1.2], [-2, 4, 56, "ivory", -2.1], [12, 34, 48, "blue", -.6], [9, 46, 40, "rose", -1.8],
+        [96, 32, 72, "lav", -.4], [86, 16, 62, "gold", -1.5], [94, 5, 54, "blue", -2.4], [82, 38, 46, "ivory", -1], [90, 48, 40, "rose", -2]
+      ];
+      $("#balloons").innerHTML = specs.map(([x, b, size, col, d], i) =>
+        `<span class="balloon" style="left:${x}%;bottom:${b}%;--s:${size}px;--d:${d}s;--i:${i}">${balloonSVG(...PAL[col])}</span>`).join("");
+      // Two swags of fairy lights across the top.
+      const n = 26, bulbs = [], cols = ["#F6E3B8", "#E9CF9B", "#C9BDF5", "#FFFFFF"];
+      let path = "";
+      for (let k = 0; k < 2; k++) {
+        const x0 = k * 50;
+        path += `M${x0} 4 Q ${x0 + 25} 34 ${x0 + 50} 4 `;
+        for (let j = 0; j <= n / 2; j++) {
+          if (k && !j) continue;
+          const f = j / (n / 2), x = x0 + f * 50, y = 4 + 30 * 2 * f * (1 - f);
+          bulbs.push(`<i style="left:${x}%;top:${y}px;--c:${cols[(j + k) % cols.length]};--t:${(Math.random() * 2).toFixed(2)}s"></i>`);
+        }
+      }
+      $("#lights").innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="rgba(246,227,184,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${bulbs.join("")}`;
+    },
     reset() {
       $("#s1Tag").textContent = "";
       $("#s1Date").innerHTML = "";
       $("#s1Greet").innerHTML = "";
       $("#s1Name").innerHTML = "";
       $("#s1Name").classList.remove("shine");
+      $("#s1Sub").innerHTML = "";
       ["#s1L1", "#s1L2", "#beginWrap"].forEach((s) => $(s).classList.remove("show"));
+      $("#miniCake").classList.remove("show");
+      $("#balloons").classList.remove("up");
+      $("#lights").classList.remove("on");
       $("#beginTxt").textContent = C.open.begin;
     },
     async play(T) {
-      await T.wait(600);
+      await T.wait(400);
+      $("#lights").classList.add("on");
+      await T.wait(300);
       const tag = $("#s1Tag");
-      for (const ch of C.open.tag) { tag.textContent += ch; await T.wait(RM ? 0 : 28); }
-      await T.wait(250);
+      for (const ch of C.open.tag) { tag.textContent += ch; await T.wait(RM ? 0 : 26); }
+      await T.wait(200);
       $("#s1Date").innerHTML = [...C.open.date].map((c, i) => `<span class="dg"><span style="--i:${i}">${esc(c)}</span></span>`).join("");
       Sound.chime(0);
-      await T.wait(900);
+      await T.wait(700);
+      $("#miniCake").classList.add("show");
+      Sound.chime(2);
+      await T.wait(700);
       $("#s1Greet").innerHTML = words(C.open.greeting);
       await T.wait(450);
       $("#s1Name").innerHTML = chars(C.open.name);
-      await T.wait(C.open.name.length * 42 + 900);
+      await T.wait(C.open.name.length * 42 + 700);
       $("#s1Name").textContent = C.open.name;
       $("#s1Name").classList.add("shine");
+      // The celebration moment: balloons float up, confetti from both corners.
+      $("#balloons").classList.add("up");
       FX.sparkle(...FX.center($("#s1Name")), 50);
+      FX.confetti(innerWidth * 0.08, innerHeight, 70, 1.3);
+      FX.confetti(innerWidth * 0.92, innerHeight, 70, 1.3);
       Sound.sparkle();
       await T.wait(500);
+      $("#s1Sub").innerHTML = words(C.open.sub);
+      await T.wait(1300);
       $("#s1L1").innerHTML = esc(C.open.lines[0]); $("#s1L1").classList.add("show");
-      await T.wait(1500);
+      await T.wait(1400);
       $("#s1L2").innerHTML = esc(C.open.lines[1]); $("#s1L2").classList.add("show");
-      await T.wait(1100);
+      await T.wait(1000);
       $("#beginWrap").classList.add("show");
       await T.until($("#beginBtn"));
       if ($("#musicOpt").checked && !Sound.on) Sound.start();
@@ -872,6 +923,7 @@
   }
 
   function init() {
+    s1.build();
     s3.build();
     s4.build();
     if (preview) {

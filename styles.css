@@ -381,3 +381,41 @@ body.light .sound { color: var(--navy-text); background: rgba(255,255,255,.6); b
 .ask-skip { position: absolute; right: 18px; bottom: calc(var(--bottom) + 6px); border: 0; background: none; cursor: pointer; font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); opacity: .55; padding: 8px; transition: opacity .3s; }
 .ask-skip:hover { opacity: 1; }
 .emo { -webkit-text-fill-color: initial; background: none; }
+
+/* ═════════ 01 · festive touches ═════════ */
+.lights { position: absolute; left: 0; right: 0; top: calc(var(--top) + 44px); height: 40px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+.lights.on { opacity: 1; }
+.lights svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lights i { position: absolute; width: 6px; height: 6px; margin: -1px 0 0 -3px; border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 6px 1px var(--c), 0 0 16px 2px color-mix(in srgb, var(--c) 45%, transparent); animation: bulb 2.4s ease-in-out infinite; animation-delay: var(--t); }
+@keyframes bulb { 50% { opacity: .35; transform: scale(.8); } }
+.balloons { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.balloon { position: absolute; width: var(--s); transform: translateY(75vh); opacity: 0;
+  transition: transform 3.2s cubic-bezier(.2,.7,.25,1), opacity 1.2s; transition-delay: calc(var(--i) * 90ms); }
+.balloon svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); animation: sway 5.5s ease-in-out infinite; animation-delay: var(--d); transform-origin: 50% 100%; }
+.balloons.up .balloon { transform: none; opacity: .95; }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+.mini-cake { position: relative; width: 78px; height: 66px; flex: none; opacity: 0; transform: translateY(10px) scale(.8); transition: opacity .9s var(--ease), transform .9s cubic-bezier(.3,1.5,.5,1); }
+.mini-cake.show { opacity: 1; transform: none; }
+.mini-cake::before { content: ""; position: absolute; left: 50%; top: 40%; width: 150px; height: 110px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(246,200,106,.28), transparent); z-index: -1; }
+.mc-bot, .mc-top, .mc-plate, .mc-candle { position: absolute; left: 50%; transform: translateX(-50%); }
+.mc-plate { bottom: 0; width: 92px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.mc-bot { bottom: 4px; width: 74px; height: 24px; border-radius: 6px; background: linear-gradient(#FFFBF2, #E6D9BF); box-shadow: inset 0 -4px 0 rgba(199,154,85,.25); }
+.mc-bot::after { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 3px; background: linear-gradient(90deg, #C79A55, #F3DCA8, #C79A55); }
+.mc-top { bottom: 27px; width: 52px; height: 18px; border-radius: 6px 6px 3px 3px; background:
+  radial-gradient(circle at 4px 3px, #E9C784 4px, transparent 4.5px) 0 0 / 9px 9px repeat-x, linear-gradient(#FFF8EA, #E9DDC6); }
+.mc-candle { bottom: 44px; width: 5px; height: 18px; border-radius: 2px; background: linear-gradient(90deg, #EFE3CB, #FFFDF7, #E5D6B8); }
+.mc-flame { position: absolute; left: 50%; top: -15px; width: 9px; height: 15px; margin-left: -4.5px; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 75%, #fff 0 16%, #FFF1C9 32%, #F6C86A 60%, transparent 74%);
+  filter: drop-shadow(0 0 6px rgba(246,200,106,.9)) drop-shadow(0 0 14px rgba(246,200,106,.6)); animation: flick 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.hero-c { display: block; margin-top: .55em; font-family: var(--script); font-size: clamp(1.9rem, 7.8vw, 3rem); line-height: 1.1; color: var(--champ); letter-spacing: 0; min-height: 1.1em; }
+@media (max-width: 600px) {
+  .balloon { width: calc(var(--s) * .78); }
+  /* Keep text clear on phones: only the outer, lower balloons. */
+  .balloon:nth-child(4), .balloon:nth-child(5), .balloon:nth-child(9), .balloon:nth-child(10) { display: none; }
+}
+@media (max-height: 720px) {
+  .mini-cake { transform: scale(.8); margin: -6px 0; }
+  .mini-cake.show { transform: scale(.8); }
+  .sc-open { gap: 10px; }
+}
